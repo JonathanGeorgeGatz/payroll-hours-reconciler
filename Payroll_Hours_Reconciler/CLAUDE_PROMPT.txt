@@ -1,0 +1,129 @@
+"Build It With AI" · Episode 5 · The Payroll Hours Reconciler
+THE THREE PROMPTS, WORD FOR WORD, IN THE ORDER THEY WERE SENT.
+
+Prompt 2 and Prompt 3 only exist because the first build was wrong. Both
+mistakes are in the video, unedited.
+
+==============================================================================
+PROMPT 1 — THE SPEC
+==============================================================================
+Build me a Google Sheets + Apps Script tool that checks a timesheet against
+the schedule before payroll runs.
+
+GOAL
+Every other week I have to approve payroll. I have a schedule of who was
+supposed to work, and a clock export of what they actually punched. Right now
+somebody eyeballs the two side by side. I want a report that tells me exactly
+where they disagree, and refuses to say "ready" while anything is unresolved.
+
+DATA — four input tabs, all plain text, no macros in the cells
+  Schedule:  Employee | Date (YYYY-MM-DD) | Start (HH:MM) | End (HH:MM) | Unpaid break (min)
+  Clock:     Employee | Date (YYYY-MM-DD) | In (HH:MM)    | Out (HH:MM) | Break (min)
+  Rates:     Employee | Hourly rate
+  Settings:  key/value pairs — workweek start day, daily OT threshold,
+             weekly OT threshold, grace minutes, meal break rule, rounding
+
+RULES
+- A shift is keyed by employee + date. The date is the date the shift STARTS.
+- Overnight shifts are normal here. People clock in at 21:00 and out at 05:30
+  the next morning. That is one shift, it belongs to the day it started, and it
+  is eight and a half hours, not minus fifteen and a half.
+- Paid time is what they actually worked: out minus in, minus the break.
+  Never what they were scheduled for. The schedule is the expectation, the
+  clock is the fact, and the whole point of this tool is the gap between them.
+- Overtime is calculated on the FLSA workweek, which is a fixed seven-day
+  period starting on the day named in Settings. It is not the calendar week,
+  it is not the pay period, and it does not reset when the pay period does.
+- Daily overtime is hours over the daily threshold on one shift.
+  Weekly overtime is hours over the weekly threshold in one workweek.
+  An hour already paid as daily overtime is not weekly overtime as well.
+  Do not pay the same hour twice.
+- Flag, do not fix. If a punch is missing, say so and stop. Never guess what
+  time someone probably left, and never fall back to the scheduled hours to
+  fill a hole — that is how people get paid for shifts they did not work.
+
+SHOW ME
+  Reconciliation: one row per employee per day — scheduled hours, actual hours,
+    variance, regular / daily OT / weekly OT hours, gross, and the flags.
+  Exceptions: every problem, worst first, each one naming the employee and the
+    date. Mark the ones that must be resolved before payroll can run.
+  Summary: total hours, total overtime, total gross, the variance against
+    schedule in hours and dollars, and a single line that says either
+    READY or BLOCKED with the count of unresolved exceptions.
+
+Use only what a normal Google account has. No add-ons, no external services,
+nothing that needs an API key. Put it behind a custom menu.
+
+==============================================================================
+
+PROMPT 2 — THE FIX: HOLES ARE NOT ZEROES
+
+==============================================================================
+The independent checker and the sheet disagree on three shifts, and the sheet
+is wrong on all three. Every one of them is a hole in the data that you filled
+in with a number instead of leaving empty.
+
+  Marcus Oyelaran, October 1. He clocked in at 20:58 and never clocked out.
+    The sheet says 0.00 hours worked, $0.00 gross, and a variance of minus
+    eight hours. He worked that night. We do not know how long.
+
+  Tomas Beltre, October 6. Scheduled, never punched. Same thing — 0.00 hours
+    and a minus eight hour variance, as though we had established he worked
+    nothing.
+
+  Iris Delacroix, October 4. She picked up a shift that was never on the
+    schedule. The sheet compares her 7.95 actual hours against a scheduled
+    zero and reports a variance of plus 7.95 hours, against a schedule that
+    does not exist.
+
+Zero is a measurement. Empty is the absence of one. Do not convert one into
+the other.
+
+FIX
+- A shift with a missing or unparseable punch has NO actual hours. Not zero.
+  Leave the cell empty, flag it, and keep it out of every total, every
+  overtime calculation and every dollar figure on the sheet.
+- Variance needs both sides. No schedule, or no usable clock, means no
+  variance. Leave it empty.
+- The Summary must say how many shifts are unresolved, right next to the
+  totals, so nobody reads a total without knowing what is missing from it.
+- Keep BLOCKED. A period with an unresolved punch is not ready for payroll,
+  and the point of this tool is to be the thing that says so out loud.
+
+==============================================================================
+
+PROMPT 3 — THE ONE THAT MATTERS: THE WORKWEEK
+
+==============================================================================
+Ruth Kimani's overtime is wrong, and the reason it is wrong will be wrong for
+everybody the moment the pay period moves.
+
+She worked an overnight starting Sunday, September 27. Our workweek starts
+Monday — it says so in Settings. So that Sunday shift belongs to the workweek
+of Monday, September 21, along with six days that are not in this pay period
+at all. The sheet put it in the same bucket as her Monday-to-Saturday shifts,
+which pushed that bucket over forty hours and paid her ten minutes of overtime
+she has not earned yet.
+
+The bug is that overtime is being bucketed by week-of-the-pay-period. You are
+counting seven days forward from whatever date happens to sort first, which is
+only ever correct by accident — when the pay period happens to start on the
+same weekday as the workweek.
+
+FIX
+- Work out the workweek from the DATE, not from the position in the file. For
+  any shift, walk its start date backwards to the most recent Settings
+  workweek start day. That is the week it belongs to. Label the bucket with
+  that date.
+- A pay period can straddle three workweeks. Ours does. That is normal and the
+  totals must survive it.
+- Overtime for a workweek that is only partly inside this pay period is
+  computed from the hours we actually have, and the Exceptions tab should say
+  which workweeks are partial, because their overtime cannot be final until
+  the rest of the week is in.
+- Overtime accrues in date order within the workweek. The hours that cross the
+  threshold are the later ones, not the ones that happen to be at the bottom
+  of the sheet.
+
+Then show me the workweek each shift landed in, on the Reconciliation tab, so
+I can check this myself instead of taking your word for it.

@@ -1,0 +1,76 @@
+THE PAYROLL HOURS RECONCILER
+From "Build It With AI" — Episode 5.
+
+Fifteen minutes, once. Then about four minutes every pay period.
+
+------------------------------------------------------------------------------
+WHAT YOU NEED
+  A Google account. That is the whole list. No add-ons, no subscription,
+  no API key, nothing to install.
+
+------------------------------------------------------------------------------
+SETUP
+
+1. Open Google Sheets and make a new blank spreadsheet.
+   Call it whatever you like.
+
+2. Make four tabs, named exactly:
+        Schedule
+        Clock
+        Rates
+        Settings
+   The names are case-sensitive and the tool will tell you if one is missing.
+
+3. Open each tab_*.csv in this folder, select everything, copy, and paste it
+   into the matching tab starting at cell A1. Keep the header row.
+   These hold a worked example — nine people, two weeks. Replace them with
+   your own once you have seen it run.
+
+4. Extensions > Apps Script. Delete whatever is in the editor, paste in the
+   whole of reconciler.gs, and save.
+
+5. Reload the spreadsheet tab in your browser. A "Payroll Check" menu appears
+   next to Help. If it does not, wait ten seconds and reload again.
+
+6. Payroll Check > Reconcile hours. Approve the permission prompt the first
+   time — it is asking for access to this spreadsheet, nothing else.
+
+Three new tabs appear: Reconciliation, Exceptions, Summary.
+
+------------------------------------------------------------------------------
+WHAT YOU SHOULD SEE ON THE SAMPLE DATA
+
+    Status                     BLOCKED
+    Blocking exceptions        2
+    Unresolved shifts          2
+    Actual hours               599.27
+    Weekly overtime hours      20.07
+    Gross                      $14,500.29
+
+BLOCKED is the correct answer. Marcus Oyelaran clocked in on October 1 and
+never clocked out, and Tomas Beltre was scheduled on October 6 and never
+punched at all. Those two shifts have no hours, no dollars, and no variance —
+they are holes, and the tool will not pretend otherwise or guess a number to
+fill them. Resolve them with the people involved, type the real times in, and
+run it again.
+
+------------------------------------------------------------------------------
+YOUR OWN DATA
+
+Schedule  — who was meant to work. One row per person per shift.
+Clock     — what the clock recorded. Same shape. Most time clocks export CSV;
+            map the columns and paste.
+Rates     — hourly rate per person.
+Settings  — see README.txt. The one to get right is workweek_start.
+
+Dates are YYYY-MM-DD. Times are 24-hour HH:MM. A shift that runs past midnight
+is filed under the day it STARTED — clock in 21:00, clock out 05:30, one row,
+eight and a half hours.
+
+------------------------------------------------------------------------------
+Sample company, names, rates and punches are invented. Nothing in this folder
+phones home; there is no network call anywhere in the code, and you can read
+every line of it.
+
+This is not legal or payroll advice. It is arithmetic, and you can check it —
+independent_checker.py is in this folder for exactly that reason.

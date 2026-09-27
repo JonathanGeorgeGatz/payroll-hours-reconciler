@@ -1,0 +1,7 @@
+key,value
+workweek_start,Monday
+daily_ot_threshold,0
+weekly_ot_threshold,40
+grace_minutes,7
+meal_required_after_hours,6
+meal_minimum_minutes,30

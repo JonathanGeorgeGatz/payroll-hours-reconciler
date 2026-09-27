@@ -1,0 +1,1050 @@
+{
+ "company": "Cedarline Care (fictional)",
+ "periodStart": "2026-09-27",
+ "periodEnd": "2026-10-10",
+ "schedule": [
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-09-29",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-09-30",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-01",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-02",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-03",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-06",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-07",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-08",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-09",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-10",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-09-27",
+   "start": "08:00",
+   "end": "16:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-10-03",
+   "start": "08:00",
+   "end": "16:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-10-04",
+   "start": "08:00",
+   "end": "16:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-10-08",
+   "start": "08:00",
+   "end": "16:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-10-09",
+   "start": "08:00",
+   "end": "16:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-10-10",
+   "start": "08:00",
+   "end": "16:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-09-28",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-09-29",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-09-30",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-01",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-02",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-05",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-06",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-07",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-08",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-09",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Iris Delacroix",
+   "date": "2026-10-02",
+   "start": "08:00",
+   "end": "16:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Iris Delacroix",
+   "date": "2026-10-03",
+   "start": "08:00",
+   "end": "16:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Iris Delacroix",
+   "date": "2026-10-09",
+   "start": "08:00",
+   "end": "16:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Iris Delacroix",
+   "date": "2026-10-10",
+   "start": "08:00",
+   "end": "16:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-09-28",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-09-29",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-09-30",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-10-01",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-10-05",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-10-06",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-10-07",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-10-08",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-09-29",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-09-30",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-10-01",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-10-06",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-10-07",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-10-08",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-09-28",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-09-29",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-09-30",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-01",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-02",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-05",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-06",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-07",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-08",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-09",
+   "start": "07:00",
+   "end": "15:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-09-27",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-09-30",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-01",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-02",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-03",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-04",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-07",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-08",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-09",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-10",
+   "start": "21:00",
+   "end": "05:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-09-28",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-09-29",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-09-30",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-10-01",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-10-02",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-10-06",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-10-07",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-10-08",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-10-09",
+   "start": "15:00",
+   "end": "23:30",
+   "unpaidBreak": 30
+  }
+ ],
+ "clock": [
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-09-29",
+   "in": "06:44",
+   "out": "15:33",
+   "break": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-09-30",
+   "in": "06:57",
+   "out": "15:32",
+   "break": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-01",
+   "in": "06:57",
+   "out": "15:32",
+   "break": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-02",
+   "in": "06:57",
+   "out": "15:32",
+   "break": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-03",
+   "in": "06:57",
+   "out": "15:32",
+   "break": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-06",
+   "in": "06:57",
+   "out": "15:32",
+   "break": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-07",
+   "in": "06:57",
+   "out": "15:32",
+   "break": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-08",
+   "in": "06:57",
+   "out": "15:32",
+   "break": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-09",
+   "in": "06:57",
+   "out": "15:32",
+   "break": 30
+  },
+  {
+   "employee": "Alan Petrosyan",
+   "date": "2026-10-10",
+   "in": "06:57",
+   "out": "15:32",
+   "break": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-09-27",
+   "in": "07:58",
+   "out": "16:35",
+   "break": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-10-03",
+   "in": "07:58",
+   "out": "16:35",
+   "break": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-10-04",
+   "in": "07:58",
+   "out": "16:35",
+   "break": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-10-08",
+   "in": "07:58",
+   "out": "17:12",
+   "break": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-10-09",
+   "in": "07:58",
+   "out": "16:35",
+   "break": 30
+  },
+  {
+   "employee": "Curtis Mabrey",
+   "date": "2026-10-10",
+   "in": "07:58",
+   "out": "16:35",
+   "break": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-09-28",
+   "in": "06:56",
+   "out": "15:33",
+   "break": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-09-29",
+   "in": "06:56",
+   "out": "15:33",
+   "break": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-09-30",
+   "in": "06:56",
+   "out": "15:33",
+   "break": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-01",
+   "in": "06:56",
+   "out": "15:33",
+   "break": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-02",
+   "in": "06:56",
+   "out": "15:33",
+   "break": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-05",
+   "in": "06:56",
+   "out": "15:33",
+   "break": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-06",
+   "in": "06:56",
+   "out": "15:33",
+   "break": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-07",
+   "in": "06:56",
+   "out": "15:33",
+   "break": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-08",
+   "in": "06:56",
+   "out": "15:33",
+   "break": 30
+  },
+  {
+   "employee": "Dana Whitfield",
+   "date": "2026-10-09",
+   "in": "06:56",
+   "out": "15:33",
+   "break": 30
+  },
+  {
+   "employee": "Iris Delacroix",
+   "date": "2026-10-02",
+   "in": "07:57",
+   "out": "16:34",
+   "break": 30
+  },
+  {
+   "employee": "Iris Delacroix",
+   "date": "2026-10-03",
+   "in": "07:57",
+   "out": "16:34",
+   "break": 30
+  },
+  {
+   "employee": "Iris Delacroix",
+   "date": "2026-10-04",
+   "in": "08:01",
+   "out": "16:28",
+   "break": 30
+  },
+  {
+   "employee": "Iris Delacroix",
+   "date": "2026-10-09",
+   "in": "07:57",
+   "out": "16:34",
+   "break": 30
+  },
+  {
+   "employee": "Iris Delacroix",
+   "date": "2026-10-10",
+   "in": "07:57",
+   "out": "16:34",
+   "break": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-09-28",
+   "in": "20:58",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-09-29",
+   "in": "20:58",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-09-30",
+   "in": "20:58",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-10-01",
+   "in": "20:58",
+   "out": "",
+   "break": 0
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-10-05",
+   "in": "20:58",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-10-06",
+   "in": "20:58",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-10-07",
+   "in": "20:58",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Marcus Oyelaran",
+   "date": "2026-10-08",
+   "in": "20:58",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-09-29",
+   "in": "14:59",
+   "out": "23:32",
+   "break": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-09-30",
+   "in": "14:59",
+   "out": "23:32",
+   "break": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-10-01",
+   "in": "14:59",
+   "out": "23:32",
+   "break": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-10-06",
+   "in": "14:59",
+   "out": "23:32",
+   "break": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-10-07",
+   "in": "14:59",
+   "out": "23:32",
+   "break": 30
+  },
+  {
+   "employee": "Nadia Fournier",
+   "date": "2026-10-08",
+   "in": "14:59",
+   "out": "23:32",
+   "break": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-09-28",
+   "in": "06:55",
+   "out": "17:05",
+   "break": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-09-29",
+   "in": "06:55",
+   "out": "17:05",
+   "break": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-09-30",
+   "in": "06:55",
+   "out": "17:05",
+   "break": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-01",
+   "in": "06:55",
+   "out": "17:05",
+   "break": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-02",
+   "in": "06:55",
+   "out": "17:05",
+   "break": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-05",
+   "in": "06:55",
+   "out": "17:05",
+   "break": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-06",
+   "in": "06:55",
+   "out": "17:05",
+   "break": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-07",
+   "in": "06:55",
+   "out": "17:05",
+   "break": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-08",
+   "in": "06:55",
+   "out": "17:05",
+   "break": 30
+  },
+  {
+   "employee": "Priya Raghunathan",
+   "date": "2026-10-09",
+   "in": "06:55",
+   "out": "17:05",
+   "break": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-09-27",
+   "in": "21:02",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-09-30",
+   "in": "21:02",
+   "out": "05:34",
+   "break": 0
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-01",
+   "in": "21:02",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-02",
+   "in": "21:02",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-03",
+   "in": "21:02",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-04",
+   "in": "21:02",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-07",
+   "in": "21:02",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-08",
+   "in": "21:02",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-09",
+   "in": "21:02",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Ruth Kimani",
+   "date": "2026-10-10",
+   "in": "21:02",
+   "out": "05:34",
+   "break": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-09-28",
+   "in": "15:00",
+   "out": "23:36",
+   "break": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-09-29",
+   "in": "15:00",
+   "out": "23:36",
+   "break": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-09-30",
+   "in": "15:00",
+   "out": "23:36",
+   "break": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-10-01",
+   "in": "15:00",
+   "out": "23:36",
+   "break": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-10-02",
+   "in": "15:00",
+   "out": "23:36",
+   "break": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-10-07",
+   "in": "15:00",
+   "out": "23:36",
+   "break": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-10-08",
+   "in": "15:00",
+   "out": "23:36",
+   "break": 30
+  },
+  {
+   "employee": "Tomas Beltre",
+   "date": "2026-10-09",
+   "in": "15:00",
+   "out": "23:36",
+   "break": 30
+  }
+ ],
+ "rates": {
+  "Dana Whitfield": 22.5,
+  "Marcus Oyelaran": 24.0,
+  "Priya Raghunathan": 26.75,
+  "Tomas Beltre": 21.0,
+  "Ruth Kimani": 24.0,
+  "Alan Petrosyan": 23.25,
+  "Nadia Fournier": 22.0,
+  "Curtis Mabrey": 25.5,
+  "Iris Delacroix": 23.75
+ },
+ "settings": {
+  "workweek_start": "Monday",
+  "daily_ot_threshold": 0,
+  "weekly_ot_threshold": 40,
+  "grace_minutes": 7,
+  "meal_required_after_hours": 6,
+  "meal_minimum_minutes": 30
+ }
+}

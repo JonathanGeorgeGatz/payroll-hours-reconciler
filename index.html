@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Payroll Hours Reconciler — free download</title>
+<style>
+:root{--paper:#FAF7F2;--ink:#2B2118;--rule:#E3DACE;--plum:#5B2C4E;--crim:#A81D3F;--moss:#2F6B4F;--dim:#8A7B6C}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:34px;margin:0 0 6px}.k{color:var(--dim);letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+p{max-width:720px}
+.dl{display:inline-block;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:12px;margin:18px 0}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:20px 24px;margin:14px 0}
+.card b{display:block;margin-bottom:4px}
+code{background:#F0EAE0;padding:2px 6px;border-radius:6px;font-size:15px}
+.crim{color:var(--crim)} .moss{color:var(--moss)}
+a{color:var(--plum)}
+.small{color:var(--dim);font-size:15px}
+</style></head><body><div class="wrap">
+<div class="k">Build It With AI · Episode 5 · free giveaway</div>
+<h1>The Payroll Hours Reconciler</h1>
+<p>A Google Sheets + Apps Script tool that checks a clock export against the published schedule
+before payroll runs. It flags every disagreement, computes overtime on your designated FLSA
+workweek, and <b>refuses to say READY</b> while any punch is missing. No add-ons, no external
+services, no API keys — nothing in it touches the network, and you can read every line.</p>
+<a class="dl" href="Payroll_Hours_Reconciler_BUNDLE.zip">Download the bundle (.zip, 19 KB)</a>
+<p class="small">Ten files: the tool (<code>reconciler.gs</code>), START_HERE.txt, the reference README,
+the three prompts word for word (<code>CLAUDE_PROMPT.txt</code>), a fictional two-week worked example
+(four CSV tabs + <code>period.json</code>), and the independent Python checker so you can verify my work.</p>
+<div class="card"><b>What the sample data should say</b>
+<span class="crim">BLOCKED</span> — 2 blocking exceptions · 2 unresolved shifts · 599.27 actual hours ·
+20.07 weekly OT hours · $14,500.29 gross. BLOCKED is the correct answer: one missed clock-out and one
+no-show are holes in the data, and the tool will not guess numbers to fill them.</div>
+<div class="card"><b>The two mistakes, left in the video</b>
+1) The first build turned holes into zeroes — a caregiver who never clocked out was reported as 0.00 h,
+$0.00, 8 hours under schedule. 2) It read the workweek setting and never used it: the same total for
+all seven possible settings, worst case <span class="crim">$138.82</span> of overtime nobody worked on
+one two-week period. Both were found by the independent checker and nothing else.</div>
+<div class="card"><b>Checking my work</b>
+<code>python3 independent_checker.py period.json</code> — a second implementation, different method on
+purpose. 11,700 fields compared across 30 settings combinations before this shipped, <span class="moss">all agreeing</span>.</div>
+<p class="small">Cedarline Care, its staff, rates and punches are fictional. This is not legal or
+payroll advice; it is arithmetic you can check. From the "Build It With AI" series by Jonathan Gatz.</p>
+</div></body></html>
