@@ -1,42 +1,1115 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Payroll Hours Reconciler — free download</title>
+<meta name="description" content="Free Google Sheets + Apps Script tool from Build It With AI, Episode 5: checks a clock export against the published schedule before payroll runs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='4' width='36' height='56' rx='3' fill='%23efdcaa'/%3E%3Crect x='14' y='4' width='36' height='10' rx='3' fill='%235b2a86'/%3E%3Cg fill='%235b2a86'%3E%3Crect x='20' y='22' width='24' height='4'/%3E%3Crect x='20' y='31' width='24' height='4'/%3E%3C/g%3E%3Crect x='20' y='40' width='24' height='4' fill='%23b3261e'/%3E%3Ccircle cx='32' cy='52' r='3' fill='%23231d16'/%3E%3C/svg%3E">
+<!-- IDENTITY: "Punch Clock / Time Card" — buff time cards in a wall rack, purple punch ink, vintage time clock hero. (11-27 identity rule) -->
 <style>
-:root{--paper:#FAF7F2;--ink:#2B2118;--rule:#E3DACE;--plum:#5B2C4E;--crim:#A81D3F;--moss:#2F6B4F;--dim:#8A7B6C}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:48px 20px 80px}
-h1{font-size:34px;margin:0 0 6px}.k{color:var(--dim);letter-spacing:.12em;text-transform:uppercase;font-size:13px}
-p{max-width:720px}
-.dl{display:inline-block;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:12px;margin:18px 0}
-.card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:20px 24px;margin:14px 0}
-.card b{display:block;margin-bottom:4px}
-code{background:#F0EAE0;padding:2px 6px;border-radius:6px;font-size:15px}
-.crim{color:var(--crim)} .moss{color:var(--moss)}
-a{color:var(--plum)}
-.small{color:var(--dim);font-size:15px}
-</style></head><body><div class="wrap">
-<div class="k">Build It With AI · Episode 5 · free giveaway</div>
-<h1>The Payroll Hours Reconciler</h1>
-<p>A Google Sheets + Apps Script tool that checks a clock export against the published schedule
+:root{
+  --bg:#e7e1d4; --wall:#ded7c7; --surface:#f8f4ea; --surface-2:#efe9db; --ink:#231d16; --mute:#5e5446; --dim:#8b7f6c; --line:#d6ccb8;
+  --card:#f1e2b4; --card-line:#d9c58e; --card-ink:#2a2116; --face:#f7f0dc;
+  --brand:#5b2a86; --brand-ink:#ffffff; --brand-soft:#ece2f3; --punch:#5b2a86; --red:#b3261e; --red-bg:#f8e3df; --green:#2b6e3f; --green-bg:#e2efe3; --amber:#94590e; --amber-bg:#f6ead5;
+  --chrome:linear-gradient(180deg,#d7d9dc,#9ea3a9 55%,#c9ccd0);
+  --cond:"Avenir Next Condensed","Roboto Condensed","Arial Narrow","Helvetica Neue Condensed",sans-serif-condensed,"Segoe UI",system-ui,sans-serif;
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --m:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:0 1px 0 rgba(35,29,22,.06),0 10px 24px -14px rgba(35,29,22,.35);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#141312; --wall:#1a1917; --surface:#1f1d1a; --surface-2:#272421; --ink:#efe9dc; --mute:#b6ac9b; --dim:#857b6c; --line:#36312b;
+  --card:#e8d7a6; --card-line:#c9b37a; --card-ink:#241c12; --face:#efe6cc;
+  --brand:#b892f0; --brand-ink:#1d0f2e; --brand-soft:#2c2238; --punch:#5b2a86; --red:#ff6b62; --red-bg:#341a17; --green:#6fcf8e; --green-bg:#16271b; --amber:#f0aa55; --amber-bg:#2e2212;
+  --shadow:0 1px 0 rgba(0,0,0,.4),0 14px 30px -14px rgba(0,0,0,.8);}}
+:root[data-theme=dark]{
+  --bg:#141312; --wall:#1a1917; --surface:#1f1d1a; --surface-2:#272421; --ink:#efe9dc; --mute:#b6ac9b; --dim:#857b6c; --line:#36312b;
+  --card:#e8d7a6; --card-line:#c9b37a; --card-ink:#241c12; --face:#efe6cc;
+  --brand:#b892f0; --brand-ink:#1d0f2e; --brand-soft:#2c2238; --punch:#5b2a86; --red:#ff6b62; --red-bg:#341a17; --green:#6fcf8e; --green-bg:#16271b; --amber:#f0aa55; --amber-bg:#2e2212;
+  --shadow:0 1px 0 rgba(0,0,0,.4),0 14px 30px -14px rgba(0,0,0,.8);}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--wall) 2px,transparent 2px);background-size:100% 46px}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 28px}}
+.cond{font-family:var(--cond);font-stretch:condensed}
+/* brand bar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:3px solid var(--punch)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:58px}
+.logo{flex:none;width:30px;height:30px;border-radius:50%;background:var(--face);border:3px solid var(--punch);position:relative}
+.logo:before,.logo:after{content:"";position:absolute;left:50%;bottom:50%;width:2px;background:var(--card-ink);transform-origin:bottom center}
+.logo:before{height:9px;transform:translateX(-50%) rotate(-60deg)}
+.logo:after{height:11px;transform:translateX(-50%) rotate(25deg)}
+.bar b{font-family:var(--cond);font-stretch:condensed;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:16px;white-space:nowrap}
+.pill{font:600 11.5px var(--m);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 40%,var(--line));border-radius:999px;padding:4px 10px;white-space:nowrap}
+.sp{flex:1}
+.lnk{color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.lnk:hover{color:var(--ink)}
+.tbtn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;font:700 14px var(--f);cursor:pointer}
+@media(max-width:820px){.hide-m{display:none}}
+@media(max-width:560px){.hide-s{display:none}}
+.bar b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){.bar b{font-size:14px;letter-spacing:.02em}.bar .wrap{gap:9px}}
+/* hero */
+.hero{display:grid;gap:30px;align-items:center;padding:40px 0 28px}
+@media(min-width:900px){.hero{grid-template-columns:1.2fr .8fr}}
+@media(max-width:899px){.machine{width:min(270px,100%)}}
+.k{font:800 13px var(--cond);font-stretch:condensed;letter-spacing:.16em;text-transform:uppercase;color:var(--punch)}
+:root[data-theme=dark] .k{color:var(--brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .k{color:var(--brand)}}
+h1{font-family:var(--cond);font-stretch:condensed;font-weight:850;text-transform:uppercase;letter-spacing:-.005em;font-size:clamp(38px,6vw,64px);line-height:.98;margin:10px 0 8px}
+.tag{font:700 18px var(--cond);font-stretch:condensed;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 16px}
+.lede{max-width:640px;margin:0 0 4px;font-size:17px}
+.dlrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
+.dl{display:inline-block;background:var(--punch);color:#fff;text-decoration:none;font:800 16px var(--cond);font-stretch:condensed;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;border-radius:6px;box-shadow:0 3px 0 #3a1758}
+.dl:hover{filter:brightness(1.08)}
+.ghost{display:inline-block;background:var(--surface);color:var(--ink);text-decoration:none;font:800 15px var(--cond);font-stretch:condensed;letter-spacing:.06em;text-transform:uppercase;padding:13px 18px;border-radius:6px;border:2px solid var(--ink)}
+.small{color:var(--mute);font-size:15px;max-width:680px}
+code{font:13.5px var(--m);background:var(--surface-2);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+/* time clock machine */
+.machine{justify-self:center;width:min(330px,100%);display:flex;flex-direction:column;align-items:center}
+.clockbody{width:100%;background:linear-gradient(180deg,#7a2f3f,#5d2232);border-radius:26px 26px 10px 10px;padding:22px 22px 18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 24px 40px -22px rgba(0,0,0,.7);position:relative}
+.clockbody .plate{font:800 11px var(--cond);font-stretch:condensed;letter-spacing:.18em;white-space:nowrap;color:#f1dfc0;text-align:center;margin:12px 0 0;text-transform:uppercase}
+.face{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:var(--chrome);padding:9px}
+.face svg{display:block;width:100%;height:100%}
+.slot{width:62%;height:12px;margin:14px auto 0;background:#1a0b10;border-radius:3px;box-shadow:inset 0 2px 4px rgba(0,0,0,.8)}
+.herocard{width:52%;margin-top:-6px;background:var(--card);color:var(--card-ink);border:1px solid var(--card-line);border-radius:0 0 3px 3px;padding:12px 12px 14px;box-shadow:var(--shadow);font:12px/1.35 var(--m);position:relative}
+.herocard .hc-h{font:800 12px var(--cond);font-stretch:condensed;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--card-line);padding-bottom:4px;margin-bottom:6px}
+.herocard .hc-st{font:900 22px var(--cond);font-stretch:condensed;letter-spacing:.06em;margin:4px 0 2px}
+.hc-blocked{color:#b3261e}.hc-ready{color:#2b6e3f}.hc-wait{color:#7a6c55}
+/* sample cards (rack of three) */
+.rack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin:6px 0 10px}
+@media(min-width:900px){.rack{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tcard{background:var(--card);color:var(--card-ink);border:1px solid var(--card-line);border-radius:3px;padding:30px 18px 18px;position:relative;box-shadow:var(--shadow);
+  background-image:repeating-linear-gradient(180deg,transparent 0 27px,rgba(140,110,50,.18) 27px 28px)}
+.tcard:before{content:"";position:absolute;top:0;left:0;right:0;height:16px;background:var(--punch);border-radius:3px 3px 0 0}
+.tcard:after{content:"";position:absolute;top:-1px;left:50%;width:34px;height:12px;margin-left:-17px;background:var(--bg);border-radius:0 0 17px 17px}
+.tcard b{display:block;font:800 17px var(--cond);font-stretch:condensed;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.tcard .crim{color:#b3261e;font-weight:700} .tcard .moss{color:#2b6e3f;font-weight:700}
+.tcard code{background:rgba(255,255,255,.55);border-color:var(--card-line);color:var(--card-ink)}
+/* setup */
+.sec{display:flex;align-items:baseline;gap:12px;margin:46px 0 14px;border-bottom:3px double var(--ink);padding-bottom:8px}
+.sec h2{margin:0;font:850 26px var(--cond);font-stretch:condensed;text-transform:uppercase;letter-spacing:.02em}
+.sec .n{font:700 12px var(--m);color:var(--dim)}
+.sec .why2{margin-left:auto;color:var(--mute);font-size:14px;text-align:right}
+@media(max-width:640px){.sec{flex-wrap:wrap}.sec .why2{margin-left:0;text-align:left;width:100%}}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--punch);border-radius:4px;padding:12px 14px 12px 54px;position:relative;font-size:15px}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;border:2px dashed var(--punch);color:var(--punch);display:grid;place-items:center;font:800 15px var(--cond)}
+:root[data-theme=dark] .steps li:before{color:var(--brand);border-color:var(--brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li:before{color:var(--brand);border-color:var(--brand)}}
+/* preview: inputs */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow)}
+.drops{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);padding:14px}
+@media(min-width:700px){.drops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.drops{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.slotcard{display:flex;flex-direction:column;gap:6px}
+.drop{position:relative;display:block;padding:14px 14px 12px;border:2px dashed var(--card-line);border-radius:4px;background:color-mix(in srgb,var(--card) 35%,var(--surface));cursor:pointer;transition:background .15s,border-color .15s;min-height:132px}
+.drop:hover,.drop.over{border-color:var(--punch);background:color-mix(in srgb,var(--card) 65%,var(--surface))}
+.drop.loaded{border-style:solid;border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.drop .hdr{display:flex;align-items:center;gap:8px;font:800 15px var(--cond);font-stretch:condensed;letter-spacing:.06em;text-transform:uppercase}
+.drop .hdr i{font-style:normal;font:800 11px var(--m);color:#fff;background:var(--punch);border-radius:3px;padding:2px 6px}
+.drop .hint{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.drop .cols{display:block;font:11.5px var(--m);color:var(--dim);margin-top:4px;overflow-wrap:anywhere}
+.drop .state{display:block;font:700 12.5px var(--m);color:var(--green);margin-top:6px;overflow-wrap:anywhere}
+.drop .state:empty{display:none}
+.drop .opt{font:600 10.5px var(--m);color:var(--dim);margin-left:auto;text-transform:none;letter-spacing:0}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop:focus-within{outline:3px solid color-mix(in srgb,var(--punch) 45%,transparent);outline-offset:2px}
+details.paste summary{cursor:pointer;font:700 12px var(--m);color:var(--mute);list-style:none}
+details.paste summary::-webkit-details-marker{display:none}
+details.paste summary:before{content:"▸ "}
+details.paste[open] summary:before{content:"▾ "}
+details.paste textarea{width:100%;min-height:110px;margin-top:6px;font:12px/1.4 var(--m);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:8px;resize:vertical}
+.dials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+@media(min-width:760px){.dials{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1040px){.dials{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.dial{display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.dial label{font:700 10.5px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.dial select,.dial input{font:700 15px var(--m);color:var(--ink);background:transparent;border:0;border-bottom:2px dotted var(--card-line);padding:3px 0;width:100%;border-radius:0;outline:0}
+.dial select option{color:#111;background:#fff}
+.dial:focus-within{background:color-mix(in srgb,var(--card) 30%,var(--surface))}
+.dial .u{font:11px var(--f);color:var(--dim)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px}
+@media(max-width:640px){.acts .sp{display:none}}
+.btn{appearance:none;border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:6px;padding:10px 16px;font:800 14.5px var(--cond);font-stretch:condensed;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.btn.primary{background:var(--punch);border-color:var(--punch);color:#fff;box-shadow:0 3px 0 #3a1758}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 3px 0 #6e1712}
+:root[data-theme=dark] .btn.red{color:#2a0806}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.red{color:#2a0806}}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.note{font:600 12.5px var(--m);color:var(--dim)}
+.msg{margin:0 14px 14px;padding:10px 12px;border-radius:4px;background:var(--amber-bg);color:var(--amber);font-weight:700;font-size:14px}
+.msg:empty{display:none}
+/* results */
+.banner{display:flex;gap:16px;align-items:center;margin:26px 0 16px;padding:16px 18px;border-radius:6px;border:2px solid}
+.banner .stamp{flex:none;font:900 26px var(--cond);font-stretch:condensed;letter-spacing:.08em;padding:4px 12px;border:4px double;border-radius:6px;transform:rotate(-4deg)}
+.banner p{margin:0;font-size:15.5px}
+.banner.bad{background:var(--red-bg);border-color:color-mix(in srgb,var(--red) 45%,transparent);color:var(--ink)} .banner.bad .stamp{color:var(--red);border-color:var(--red)}
+.banner.good{background:var(--green-bg);border-color:color-mix(in srgb,var(--green) 45%,transparent)} .banner.good .stamp{color:var(--green);border-color:var(--green)}
+@media(max-width:560px){.banner{flex-direction:column;align-items:flex-start}}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--punch);border-radius:4px;padding:12px 14px;min-width:0;box-shadow:var(--shadow)}
+.tile .l{font:700 10.5px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.tile .v{font:850 clamp(22px,3vw,30px)/1.1 var(--cond);font-stretch:condensed;margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .d{font-size:12.5px;color:var(--mute)}
+.tile.hot{border-top-color:var(--red)} .tile.hot .v{color:var(--red)}
+.tile.ok{border-top-color:var(--green)}
+.ptnote{margin:12px 0 0;color:var(--mute);font-size:14px}
+/* the employee card rack */
+.wallrack{background:linear-gradient(180deg,#8b8f94,#6d7277);border-radius:6px;padding:16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),var(--shadow)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wallrack{background:linear-gradient(180deg,#3b3e42,#2a2c2f)}}
+:root[data-theme=dark] .wallrack{background:linear-gradient(180deg,#3b3e42,#2a2c2f)}
+.slots{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));align-items:start}
+.ecard{background:var(--card);color:var(--card-ink);border:1px solid var(--card-line);border-radius:2px;padding:0 0 10px;position:relative;font-size:12.5px;box-shadow:0 6px 12px -6px rgba(0,0,0,.6)}
+.ecard .eh{background:var(--punch);color:#fff;padding:8px 10px 7px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ecard .eh b{font:800 15px var(--cond);font-stretch:condensed;letter-spacing:.05em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ecard .eh span{font:700 11px var(--m);opacity:.85;white-space:nowrap}
+.ecard table{width:100%;border-collapse:collapse;font:11.5px var(--m)}
+.ecard th{font:700 9.5px var(--m);letter-spacing:.08em;text-transform:uppercase;color:#6b5a38;text-align:left;padding:5px 6px;border-bottom:1px solid var(--card-line)}
+.ecard td{padding:4px 6px;border-bottom:1px dotted var(--card-line);white-space:nowrap}
+.ecard td.r,.ecard th.r{text-align:right}
+.ecard .pin{color:#5b2a86;font-weight:700}
+.ecard .miss{color:#b3261e;font-weight:800}
+.ecard .flag{display:inline-block;font:800 9px var(--m);letter-spacing:.04em;border:1.5px solid currentColor;border-radius:2px;padding:0 3px;transform:rotate(-3deg)}
+.ecard .flag.b{color:#b3261e}.ecard .flag.v{color:#7a5a12}
+.ecard .tot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 8px 0;font:700 12px var(--m)}
+.ecard .tot span,.ecard .tot b{white-space:nowrap}
+.ecard .tot b{font:850 17px var(--cond);font-stretch:condensed}
+.ecard .ot{padding:2px 8px 0;font:11px var(--m);color:#6b5a38}
+.ecard .holdrow{text-align:right;padding:8px 10px 0}
+.ecard .stamp2{display:inline-block;font:900 12px var(--cond);font-stretch:condensed;letter-spacing:.1em;color:#b3261e;border:3px double #b3261e;border-radius:4px;padding:1px 6px;transform:rotate(-8deg);opacity:.85;pointer-events:none}
+/* tables */
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow)}
+table.data{width:100%;border-collapse:collapse;font-size:14px}
+table.data th{text-align:left;font:700 10.5px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:10px 12px;border-bottom:2px solid var(--line);background:var(--surface-2);white-space:nowrap}
+table.data td{padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.data td.wrap{white-space:normal}
+table.data tr:last-child td{border-bottom:0}
+table.data tbody tr:hover td{background:color-mix(in srgb,var(--card) 25%,var(--surface))}
+table.data td.r,table.data th.r{text-align:right;font-family:var(--m);font-variant-numeric:tabular-nums}
+tr.unres td{background:var(--red-bg)}
+.chip{display:inline-block;font:800 10.5px var(--m);letter-spacing:.04em;padding:2px 6px;border-radius:3px;border:1px solid}
+.chip.b{color:var(--red);border-color:color-mix(in srgb,var(--red) 50%,transparent);background:var(--red-bg)}
+.chip.v{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 50%,transparent);background:var(--amber-bg)}
+.none{padding:14px 12px;margin:0;color:var(--mute)}
+.audit{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
+.audit span{font:700 12px var(--m);padding:5px 9px;border-radius:4px;border:1px solid}
+.audit .ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,transparent);background:var(--green-bg)}
+.audit .bad{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent);background:var(--red-bg)}
+.grid2{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.grid2{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+.empty{margin-top:22px;padding:34px 18px;text-align:center;color:var(--mute);border:2px dashed var(--card-line);border-radius:6px;background:color-mix(in srgb,var(--card) 20%,var(--surface))}
+.empty b{display:block;color:var(--ink);font:850 20px var(--cond);font-stretch:condensed;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.hidden{display:none!important}
+details.code{margin-top:14px}
+details.code summary{cursor:pointer;font:800 14px var(--cond);font-stretch:condensed;letter-spacing:.06em;text-transform:uppercase}
+details.code pre{max-height:420px;overflow:auto;background:#1b1714;color:#efe6cc;border-radius:4px;padding:14px;font:12px/1.5 var(--m);margin:10px 0 0}
+footer{color:var(--dim);font-size:14px;padding:34px 0 54px;margin-top:46px;border-top:3px double var(--ink);display:grid;gap:8px}
+footer a{color:var(--mute)}
+.fade{animation:fade .3s ease-out both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.bar,.dlrow,.machine,.acts,.drops,.dials,#setup,details.code,footer a.lnk,.tbtn{display:none!important}body{background:#fff;color:#000}.panel,.tile,.tbl,.tcard,.ecard{box-shadow:none}.wallrack{background:#fff;box-shadow:none;padding:0}.hero{padding-top:0}}
+</style></head><body>
+<header class="bar"><div class="wrap">
+  <span class="logo" aria-hidden="true"></span>
+  <b>The Payroll Hours Reconciler</b>
+  <span class="pill hide-m">● runs in your own Google Sheet · the preview runs offline on this page</span>
+  <span class="sp"></span>
+  <a class="lnk hide-s" href="https://jonathangeorgegatz.github.io/tools/" target="_blank" rel="noopener">More free tools</a>
+  <button class="tbtn" id="theme" aria-label="Toggle dark mode">◐</button>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <div>
+    <div class="k">Build It With AI · Episode 5 · free giveaway</div>
+    <h1>The Payroll Hours Reconciler</h1>
+    <p class="tag">Every punch checked against the schedule — before payroll runs.</p>
+    <p class="lede">A Google Sheets + Apps Script tool that checks a clock export against the published schedule
 before payroll runs. It flags every disagreement, computes overtime on your designated FLSA
 workweek, and <b>refuses to say READY</b> while any punch is missing. No add-ons, no external
 services, no API keys — nothing in it touches the network, and you can read every line.</p>
-<a class="dl" href="Payroll_Hours_Reconciler_BUNDLE.zip">Download the bundle (.zip, 19 KB)</a>
-<p class="small">Ten files: the tool (<code>reconciler.gs</code>), START_HERE.txt, the reference README,
+    <div class="dlrow">
+      <a class="dl" href="Payroll_Hours_Reconciler_BUNDLE.zip">Download the bundle (.zip, 19 KB)</a>
+      <a class="ghost" href="#preview">Preview it here first ↓</a>
+    </div>
+    <p class="small">Ten files: the tool (<code>reconciler.gs</code>), START_HERE.txt, the reference README,
 the three prompts word for word (<code>CLAUDE_PROMPT.txt</code>), a fictional two-week worked example
 (four CSV tabs + <code>period.json</code>), and the independent Python checker so you can verify my work.</p>
-<div class="card"><b>What the sample data should say</b>
+  </div>
+  <div class="machine" aria-hidden="true">
+    <div class="clockbody">
+      <span class="face"><svg viewBox="0 0 200 200" id="dial">
+        <circle cx="100" cy="100" r="96" fill="var(--face)"/>
+        <circle id="arcbg" cx="100" cy="100" r="86" fill="none" stroke="#e3d6b4" stroke-width="7"/>
+        <circle id="arc" cx="100" cy="100" r="86" fill="none" stroke="#5b2a86" stroke-width="7" stroke-dasharray="0 541" transform="rotate(-90 100 100)" stroke-linecap="butt"/>
+        <g id="ticks"></g>
+        <g font-family="Avenir Next Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="19" fill="#231d16" text-anchor="middle">
+          <text x="100" y="40">12</text><text x="164" y="107">3</text><text x="100" y="172">6</text><text x="36" y="107">9</text>
+        </g>
+        <text id="dialnum" x="100" y="136" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#5b2a86">— / —</text><text x="100" y="149" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="#5e5446">shifts resolved</text>
+        <line x1="100" y1="100" x2="100" y2="58" stroke="#231d16" stroke-width="5" stroke-linecap="round" transform="rotate(255 100 100)"/>
+        <line x1="100" y1="100" x2="100" y2="38" stroke="#231d16" stroke-width="3" stroke-linecap="round" transform="rotate(342 100 100)"/>
+        <circle cx="100" cy="100" r="6" fill="#b3261e"/>
+      </svg></span>
+      <div class="slot"></div>
+      <div class="plate">Cedarline Care · Time Recorder</div>
+    </div>
+    <div class="herocard" id="herocard">
+      <div class="hc-h">Pay period card</div>
+      <div class="hc-st hc-wait" id="hc_st">INSERT CARD</div>
+      <div id="hc_lines">Press “Try the sample business”<br>to punch the sample period.</div>
+    </div>
+  </div>
+</section>
+
+<div class="rack">
+  <div class="tcard"><b>What the sample data should say</b>
 <span class="crim">BLOCKED</span> — 2 blocking exceptions · 2 unresolved shifts · 599.27 actual hours ·
 20.07 weekly OT hours · $14,500.29 gross. BLOCKED is the correct answer: one missed clock-out and one
 no-show are holes in the data, and the tool will not guess numbers to fill them.</div>
-<div class="card"><b>The two mistakes, left in the video</b>
+  <div class="tcard"><b>The two mistakes, left in the video</b>
 1) The first build turned holes into zeroes — a caregiver who never clocked out was reported as 0.00 h,
 $0.00, 8 hours under schedule. 2) It read the workweek setting and never used it: the same total for
 all seven possible settings, worst case <span class="crim">$138.82</span> of overtime nobody worked on
 one two-week period. Both were found by the independent checker and nothing else.</div>
-<div class="card"><b>Checking my work</b>
+  <div class="tcard"><b>Checking my work</b>
 <code>python3 independent_checker.py period.json</code> — a second implementation, different method on
 purpose. 11,700 fields compared across 30 settings combinations before this shipped, <span class="moss">all agreeing</span>.</div>
-<p class="small">Cedarline Care, its staff, rates and punches are fictional. This is not legal or
-payroll advice; it is arithmetic you can check. From the "Build It With AI" series by Jonathan Gatz.</p>
-</div></body></html>
+</div>
+
+<section id="setup">
+  <div class="sec"><h2>Set it up in Google Sheets</h2><span class="n">about fifteen minutes, once</span><span class="why2">the full steps are in START_HERE.txt</span></div>
+  <ol class="steps">
+    <li>Make a new blank Google Sheet with four tabs named exactly <code>Schedule</code>, <code>Clock</code>, <code>Rates</code>, <code>Settings</code>.</li>
+    <li>Paste each <code>tab_*.csv</code> from the bundle into its tab at cell A1, header row included.</li>
+    <li>Extensions → Apps Script. Replace what's there with all of <code>reconciler.gs</code> and save.</li>
+    <li>Reload the sheet. A <b>Payroll Check</b> menu appears next to Help.</li>
+    <li>Payroll Check → Reconcile hours. Approve the prompt — it asks for this spreadsheet only.</li>
+    <li>Three tabs appear: Reconciliation, Exceptions, Summary. Then swap in your own exports.</li>
+  </ol>
+</section>
+
+<section id="preview">
+  <div class="sec"><h2>Preview it here first</h2><span class="n">runs the exact reconciler.gs</span><span class="why2">your files are read on this page only — nothing is uploaded</span></div>
+  <div class="panel">
+    <div class="drops">
+      <div class="slotcard">
+        <label class="drop" id="drop_schedule"><input type="file" id="f_schedule" accept=".csv,text/csv" aria-label="Choose your Schedule CSV">
+          <span class="hdr"><i>01</i>Schedule</span><span class="hint">Who was meant to work. Drop the CSV or click to choose.</span>
+          <span class="cols">Employee, Date, Start, End, Unpaid break (min)</span><span class="state" id="st_schedule"></span></label>
+        <details class="paste"><summary>or paste it</summary><textarea id="t_schedule" spellcheck="false" aria-label="Paste the Schedule CSV"></textarea></details>
+      </div>
+      <div class="slotcard">
+        <label class="drop" id="drop_clock"><input type="file" id="f_clock" accept=".csv,text/csv" aria-label="Choose your Clock CSV">
+          <span class="hdr"><i>02</i>Clock</span><span class="hint">What the time clock recorded. Same shape.</span>
+          <span class="cols">Employee, Date, In, Out, Break (min)</span><span class="state" id="st_clock"></span></label>
+        <details class="paste"><summary>or paste it</summary><textarea id="t_clock" spellcheck="false" aria-label="Paste the Clock CSV"></textarea></details>
+      </div>
+      <div class="slotcard">
+        <label class="drop" id="drop_rates"><input type="file" id="f_rates" accept=".csv,text/csv" aria-label="Choose your Rates CSV">
+          <span class="hdr"><i>03</i>Rates</span><span class="hint">Hourly rate per person.</span>
+          <span class="cols">Employee, Hourly rate</span><span class="state" id="st_rates"></span></label>
+        <details class="paste"><summary>or paste it</summary><textarea id="t_rates" spellcheck="false" aria-label="Paste the Rates CSV"></textarea></details>
+      </div>
+      <div class="slotcard">
+        <label class="drop" id="drop_settings"><input type="file" id="f_settings" accept=".csv,text/csv" aria-label="Choose your Settings CSV">
+          <span class="hdr"><i>04</i>Settings <span class="opt">optional</span></span><span class="hint">Fills the dials below. Or just set the dials.</span>
+          <span class="cols">key, value</span><span class="state" id="st_settings"></span></label>
+      </div>
+    </div>
+    <div class="dials">
+      <div class="dial"><label for="d_week">Workweek starts</label>
+        <select id="d_week"><option>Sunday</option><option selected>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select><span class="u">your FLSA workweek</span></div>
+      <div class="dial"><label for="d_daily">Daily OT after</label><input id="d_daily" type="number" min="0" step="0.5" value="0" inputmode="decimal"><span class="u">hours · 0 = off</span></div>
+      <div class="dial"><label for="d_weekly">Weekly OT after</label><input id="d_weekly" type="number" min="0" step="0.5" value="40" inputmode="decimal"><span class="u">hours</span></div>
+      <div class="dial"><label for="d_grace">Grace</label><input id="d_grace" type="number" min="0" step="1" value="7" inputmode="numeric"><span class="u">minutes</span></div>
+      <div class="dial"><label for="d_mealafter">Meal required after</label><input id="d_mealafter" type="number" min="0" step="0.5" value="6" inputmode="decimal"><span class="u">hours</span></div>
+      <div class="dial"><label for="d_mealmin">Meal at least</label><input id="d_mealmin" type="number" min="0" step="1" value="30" inputmode="numeric"><span class="u">minutes</span></div>
+    </div>
+    <div class="acts">
+      <button class="btn red" id="sample">Try the sample business</button>
+      <button class="btn primary" id="run">Reconcile hours</button>
+      <span class="note">Cedarline Care · 9 people · two weeks · fictional</span>
+      <span class="sp"></span>
+      <button class="btn" id="csv" disabled>Download findings (CSV)</button>
+      <button class="btn" id="csv2" disabled>Reconciliation (CSV)</button>
+      <button class="btn" id="print" disabled>Print / PDF</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+
+  <div class="empty fade" id="empty"><b>No card punched yet</b>Drop in Schedule, Clock and Rates — or press “Try the sample business” to see the sample period reconciled.</div>
+
+  <div id="out" class="hidden">
+    <div class="banner fade" id="banner" role="alert"><span class="stamp" id="b_stamp"></span><p id="b_text"></p></div>
+    <div class="tiles fade">
+      <div class="tile" id="tl_status"><div class="l">Status</div><div class="v" id="v_status">—</div><div class="d">READY only when nothing blocks</div></div>
+      <div class="tile" id="tl_block"><div class="l">Blocking exceptions</div><div class="v" id="v_block">—</div><div class="d">payroll waits on these</div></div>
+      <div class="tile" id="tl_unres"><div class="l">Unresolved shifts</div><div class="v" id="v_unres">—</div><div class="d">excluded from every total below</div></div>
+      <div class="tile"><div class="l">Scheduled hours</div><div class="v" id="v_sched">—</div><div class="d">all scheduled shifts</div></div>
+      <div class="tile"><div class="l">Actual hours</div><div class="v" id="v_act">—</div><div class="d">resolved shifts only</div></div>
+      <div class="tile"><div class="l">Weekly overtime hours</div><div class="v" id="v_wot">—</div><div class="d" id="d_dot">&nbsp;</div></div>
+      <div class="tile"><div class="l">Gross</div><div class="v" id="v_gross">—</div><div class="d">resolved shifts only</div></div>
+      <div class="tile"><div class="l">Partial workweeks</div><div class="v" id="v_part">—</div><div class="d">overtime not final</div></div>
+    </div>
+
+    <div class="sec"><h2>The time cards</h2><span class="n" id="n_cards"></span><span class="why2">one card per person · punches as recorded · red = blocking</span></div>
+    <div class="wallrack fade"><div class="slots" id="cards"></div></div>
+
+    <div class="grid2">
+      <div><div class="sec"><h2>Exceptions</h2><span class="n" id="n_ex"></span></div><div class="tbl fade" id="t_ex"></div></div>
+      <div><div class="sec"><h2>Self-audit</h2><span class="n">re-adds the engine's own output</span></div><div class="panel fade"><div class="audit" id="audit"></div></div></div>
+    </div>
+
+    <div class="sec"><h2>Reconciliation</h2><span class="n" id="n_rec"></span><span class="why2">the same columns the Sheet writes</span></div>
+    <div class="tbl fade" id="t_rec"></div>
+  </div>
+
+  <details class="code"><summary>See the exact code this preview runs — reconciler.gs</summary>
+    <div class="acts" style="padding:10px 0 0"><button class="btn" id="copy">Copy reconciler.gs</button><span class="note" id="copied"></span></div>
+    <pre id="codeview"></pre>
+  </details>
+</section>
+
+<footer>
+  <div>Cedarline Care, its staff, rates and punches are fictional. This is not legal or
+payroll advice; it is arithmetic you can check. From the "Build It With AI" series by Jonathan Gatz.</div>
+  <div>Made on <a href="https://www.youtube.com/@jonathangatz" target="_blank" rel="noopener">Build It With AI</a> · <a class="lnk" href="https://jonathangeorgegatz.github.io/tools/" target="_blank" rel="noopener">all the free tools</a></div>
+</footer>
+</main>
+
+<script type="text/plain" id="gs">/**
+ * PAYROLL HOURS RECONCILER
+ * Google Sheets + Apps Script. No add-ons, no external services, no API keys.
+ *
+ * Checks a clock export against the published schedule, flags every
+ * disagreement, computes overtime on the employer's designated FLSA workweek,
+ * and refuses to report READY while anything is unresolved.
+ *
+ * Built on camera for "Build It With AI". The three prompts that produced it
+ * are in CLAUDE_PROMPT.txt, word for word.
+ */
+
+var SHEETS = {
+  schedule: 'Schedule',
+  clock: 'Clock',
+  rates: 'Rates',
+  settings: 'Settings',
+  recon: 'Reconciliation',
+  exceptions: 'Exceptions',
+  summary: 'Summary'
+};
+
+var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+/** Flags that stop payroll. Everything else is "review". */
+var BLOCKING = {
+  MISSING_OUT: 1, MISSING_IN: 1, NO_PUNCH: 1,
+  ZERO_OR_NEGATIVE: 1, BAD_SCHEDULE_TIME: 1, BAD_DATE: 1, LONG_SHIFT: 1
+};
+
+/* ---------------- parsing ---------------- */
+
+function parseHM(s) {
+  if (s === null || s === undefined) return null;
+  s = String(s).trim();
+  if (!s) return null;
+  var m = s.match(/^(\d{1,2}):(\d{2})$/);
+  if (!m) return null;
+  var h = +m[1], mi = +m[2];
+  if (h > 23 || mi > 59) return null;
+  return h * 60 + mi;
+}
+
+function parseDate(s) {
+  if (s === null || s === undefined) return null;
+  s = String(s).trim();
+  var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  // reject dates that do not exist, e.g. 2026-09-31
+  if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null;
+  return d;
+}
+
+function dayNumber(d) { return Math.round(d.getTime() / 86400000); }
+function dayToISO(n) { return new Date(n * 86400000).toISOString().slice(0, 10); }
+
+/**
+ * The fixed seven-day FLSA workweek containing this date.
+ * Derived from the DATE and the configured start weekday — never from the
+ * position of the row in the file, and never from the pay period.
+ */
+function workweekStartDay(dayNum, startDayName) {
+  var target = DAYS.indexOf(startDayName);
+  if (target < 0) target = 0;
+  // 1970-01-01 (day 0) was a Thursday = index 4
+  var weekday = (((dayNum + 4) % 7) + 7) % 7;
+  var back = (((weekday - target) % 7) + 7) % 7;
+  return dayNum - back;
+}
+
+/**
+ * Worked minutes for one punch pair. An end at or before the start means the
+ * shift ran past midnight; it still belongs to the day it started.
+ */
+function spanMinutes(inMin, outMin, breakMin) {
+  var out = outMin + (outMin <= inMin ? 1440 : 0);
+  return (out - inMin) - (breakMin || 0);
+}
+
+/* ---------------- the engine ---------------- */
+
+function buildReconciliation(input) {
+  var set = input.settings;
+  var rates = input.rates;
+  var dailyT = set.dailyOtThreshold * 60;
+  var weeklyT = set.weeklyOtThreshold * 60;
+
+  var sched = {}, clock = {}, keys = {};
+  input.schedule.forEach(function (r) { var k = r.employee + '|' + r.date; sched[k] = r; keys[k] = 1; });
+  input.clock.forEach(function (r) { var k = r.employee + '|' + r.date; clock[k] = r; keys[k] = 1; });
+
+  var rows = [];
+  Object.keys(keys).forEach(function (k) {
+    var i = k.indexOf('|');
+    var emp = k.slice(0, i), dateStr = k.slice(i + 1);
+    var s = sched[k] || null, c = clock[k] || null;
+    var d = parseDate(dateStr);
+    var flags = [];
+
+    /* scheduled span */
+    var scheduledMin = null, sIn = null, sOut = null;
+    if (s) {
+      var a = parseHM(s.start), b = parseHM(s.end);
+      if (a === null || b === null) flags.push('BAD_SCHEDULE_TIME');
+      else { sIn = a; sOut = b + (b <= a ? 1440 : 0); scheduledMin = (sOut - sIn) - (Number(s.unpaidBreak) || 0); }
+    }
+
+    /* actual span — null means unresolved, which is NOT the same as zero */
+    var actualMin = null;
+    if (!c) {
+      flags.push('NO_PUNCH');
+    } else {
+      var ci = parseHM(c.in), co = parseHM(c.out);
+      if (ci === null) flags.push('MISSING_IN');
+      else if (co === null) flags.push('MISSING_OUT');
+      else {
+        var cIn = ci, cOut = co + (co <= ci ? 1440 : 0);
+        actualMin = (cOut - cIn) - (Number(c.break) || 0);
+        if (actualMin > 16 * 60) flags.push('LONG_SHIFT');
+        if (actualMin <= 0) flags.push('ZERO_OR_NEGATIVE');
+        if (s && sIn !== null) {
+          if ((sIn - cIn) > set.graceMinutes) flags.push('EARLY_IN');
+          if ((cOut - sOut) > set.graceMinutes) flags.push('LATE_OUT');
+        }
+        if (actualMin > set.mealRequiredAfterHours * 60 && (Number(c.break) || 0) < set.mealMinimumMinutes) {
+          flags.push('SHORT_MEAL');
+        }
+      }
+    }
+    if (!s && c) flags.push('UNSCHEDULED');
+    if (d === null) flags.push('BAD_DATE');
+
+    flags.sort();
+    rows.push({
+      employee: emp, date: dateStr, day: d === null ? null : dayNumber(d),
+      scheduledMin: scheduledMin, actualMin: actualMin,
+      flags: flags, rate: rates[emp] === undefined ? null : Number(rates[emp])
+    });
+  });
+
+  rows.sort(function (a, b) {
+    if (a.employee !== b.employee) return a.employee < b.employee ? -1 : 1;
+    return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+  });
+
+  /* ---- overtime, on the real workweek, accruing in date order ---- */
+  var groups = {};
+  rows.forEach(function (r) {
+    r.week = r.day === null ? null : dayToISO(workweekStartDay(r.day, set.workweekStart));
+    if (r.week === null) return;
+    var key = r.employee + '|' + r.week;
+    (groups[key] = groups[key] || []).push(r);
+  });
+
+  var weekTotals = {};
+  Object.keys(groups).forEach(function (key) {
+    var group = groups[key].slice().sort(function (a, b) { return a.day - b.day; });
+    var straightSoFar = 0, tot = 0, dot = 0, wot = 0;
+    group.forEach(function (r) {
+      if (r.actualMin === null) {          // unresolved shifts never enter the pay math
+        r.dailyOtMin = r.weeklyOtMin = r.regularMin = null;
+        return;
+      }
+      var dayOt = (dailyT > 0 && r.actualMin > dailyT) ? r.actualMin - dailyT : 0;
+      var straight = r.actualMin - dayOt;
+      var room = Math.max(0, weeklyT - straightSoFar);
+      var weekOt = Math.max(0, straight - room);
+      straightSoFar += straight;
+      r.dailyOtMin = dayOt;
+      r.weeklyOtMin = weekOt;
+      r.regularMin = r.actualMin - dayOt - weekOt;
+      tot += r.actualMin; dot += dayOt; wot += weekOt;
+    });
+    weekTotals[key] = { totalMin: tot, dailyOtMin: dot, weeklyOtMin: wot, regularMin: tot - dot - wot };
+  });
+
+  /* a workweek is partial when part of it falls outside the data we were given */
+  var minDay = null, maxDay = null;
+  rows.forEach(function (r) {
+    if (r.day === null) return;
+    if (minDay === null || r.day < minDay) minDay = r.day;
+    if (maxDay === null || r.day > maxDay) maxDay = r.day;
+  });
+  var partialWeeks = [];
+  Object.keys(groups).forEach(function (key) {
+    var wkStart = dayNumber(parseDate(key.slice(key.indexOf('|') + 1)));
+    if (wkStart < minDay || wkStart + 6 > maxDay) partialWeeks.push(key);
+  });
+  partialWeeks.sort();
+
+  /* ---- money ---- */
+  rows.forEach(function (r) {
+    if (r.actualMin === null || r.rate === null) {
+      r.gross = null;
+    } else {
+      r.gross = money(
+        (r.regularMin / 60) * r.rate +
+        (r.dailyOtMin / 60) * r.rate * 1.5 +
+        (r.weeklyOtMin / 60) * r.rate * 1.5
+      );
+    }
+    r.varianceMin = (r.actualMin === null || r.scheduledMin === null) ? null : r.actualMin - r.scheduledMin;
+  });
+
+  /* ---- exceptions ---- */
+  var exceptions = [];
+  rows.forEach(function (r) {
+    r.flags.forEach(function (f) {
+      exceptions.push({ employee: r.employee, date: r.date, flag: f, blocking: !!BLOCKING[f] });
+    });
+  });
+  partialWeeks.forEach(function (key) {
+    var i = key.indexOf('|');
+    exceptions.push({
+      employee: key.slice(0, i), date: key.slice(i + 1), flag: 'PARTIAL_WEEK', blocking: false
+    });
+  });
+  var RANK = { NO_PUNCH: 0, MISSING_OUT: 0, MISSING_IN: 0, ZERO_OR_NEGATIVE: 1, BAD_DATE: 1, BAD_SCHEDULE_TIME: 1, LONG_SHIFT: 2 };
+  exceptions.sort(function (a, b) {
+    if (a.blocking !== b.blocking) return a.blocking ? -1 : 1;
+    var ra = RANK[a.flag] === undefined ? 9 : RANK[a.flag];
+    var rb = RANK[b.flag] === undefined ? 9 : RANK[b.flag];
+    if (ra !== rb) return ra - rb;
+    if (a.employee !== b.employee) return a.employee < b.employee ? -1 : 1;
+    return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+  });
+
+  /* ---- summary: totals carry only resolved shifts, and say so ---- */
+  var t = { actualMin: 0, scheduledMin: 0, regularMin: 0, dailyOtMin: 0, weeklyOtMin: 0, gross: 0, varianceMin: 0 };
+  var unresolved = 0;
+  rows.forEach(function (r) {
+    if (r.actualMin === null) unresolved++;
+    if (r.actualMin !== null) t.actualMin += r.actualMin;
+    if (r.scheduledMin !== null) t.scheduledMin += r.scheduledMin;
+    if (r.regularMin !== null && r.regularMin !== undefined) t.regularMin += r.regularMin;
+    if (r.dailyOtMin !== null && r.dailyOtMin !== undefined) t.dailyOtMin += r.dailyOtMin;
+    if (r.weeklyOtMin !== null && r.weeklyOtMin !== undefined) t.weeklyOtMin += r.weeklyOtMin;
+    if (r.gross !== null) t.gross += r.gross;
+    if (r.varianceMin !== null) t.varianceMin += r.varianceMin;
+  });
+  t.gross = money(t.gross);
+
+  var blockingCount = exceptions.filter(function (e) { return e.blocking; }).length;
+
+  return {
+    rows: rows,
+    exceptions: exceptions,
+    weekTotals: weekTotals,
+    partialWeeks: partialWeeks,
+    summary: {
+      totals: t,
+      unresolvedShifts: unresolved,
+      blockingCount: blockingCount,
+      status: blockingCount === 0 ? 'READY' : 'BLOCKED'
+    }
+  };
+}
+
+/** Payroll rounds half away from zero. */
+function money(n) {
+  var sign = n < 0 ? -1 : 1;
+  return sign * Math.round(Math.abs(n) * 100 + 1e-9) / 100;
+}
+
+/* ---------------- sheet I/O ---------------- */
+
+function readSheet_(ss, name) {
+  var sh = ss.getSheetByName(name);
+  if (!sh) throw new Error('Missing tab: "' + name + '". Run Payroll Check > Set up tabs first.');
+  var v = sh.getDataRange().getValues();
+  return v.slice(1).filter(function (r) { return String(r[0]).trim() !== ''; });
+}
+
+function cellText_(v) {
+  if (v instanceof Date) {
+    return ('0' + v.getHours()).slice(-2) + ':' + ('0' + v.getMinutes()).slice(-2);
+  }
+  return String(v === null || v === undefined ? '' : v).trim();
+}
+
+function cellDate_(v) {
+  if (v instanceof Date) {
+    return v.getFullYear() + '-' + ('0' + (v.getMonth() + 1)).slice(-2) + '-' + ('0' + v.getDate()).slice(-2);
+  }
+  return String(v === null || v === undefined ? '' : v).trim();
+}
+
+function readInput_(ss) {
+  var raw = {};
+  readSheet_(ss, SHEETS.settings).forEach(function (r) { raw[String(r[0]).trim()] = r[1]; });
+  var rates = {};
+  readSheet_(ss, SHEETS.rates).forEach(function (r) { rates[String(r[0]).trim()] = Number(r[1]); });
+  return {
+    schedule: readSheet_(ss, SHEETS.schedule).map(function (r) {
+      return { employee: String(r[0]).trim(), date: cellDate_(r[1]), start: cellText_(r[2]), end: cellText_(r[3]), unpaidBreak: Number(r[4]) || 0 };
+    }),
+    clock: readSheet_(ss, SHEETS.clock).map(function (r) {
+      return { employee: String(r[0]).trim(), date: cellDate_(r[1]), in: cellText_(r[2]), out: cellText_(r[3]), break: Number(r[4]) || 0 };
+    }),
+    rates: rates,
+    settings: {
+      workweekStart: String(raw['workweek_start'] || 'Sunday').trim(),
+      dailyOtThreshold: Number(raw['daily_ot_threshold'] || 0),
+      weeklyOtThreshold: Number(raw['weekly_ot_threshold'] || 40),
+      graceMinutes: Number(raw['grace_minutes'] || 0),
+      mealRequiredAfterHours: Number(raw['meal_required_after_hours'] || 999),
+      mealMinimumMinutes: Number(raw['meal_minimum_minutes'] || 0)
+    }
+  };
+}
+
+function h(min) { return (min === null || min === undefined) ? '' : Math.round((min / 60) * 100) / 100; }
+
+function runReconcile() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var result = buildReconciliation(readInput_(ss));
+  writeOutput_(ss, result);
+  var s = result.summary;
+  SpreadsheetApp.getUi().alert(
+    s.status + '\n\n' +
+    s.blockingCount + ' blocking exception(s)\n' +
+    s.unresolvedShifts + ' unresolved shift(s) excluded from every total\n\n' +
+    'Gross (resolved shifts only): ' + s.totals.gross
+  );
+}
+
+function writeOutput_(ss, result) {
+  var sh = ss.getSheetByName(SHEETS.recon) || ss.insertSheet(SHEETS.recon);
+  sh.clear();
+  var head = ['Employee', 'Date', 'Workweek', 'Scheduled h', 'Actual h', 'Variance h',
+    'Regular h', 'Daily OT h', 'Weekly OT h', 'Gross', 'Flags'];
+  var out = [head];
+  result.rows.forEach(function (r) {
+    out.push([r.employee, r.date, r.week || '', h(r.scheduledMin), h(r.actualMin), h(r.varianceMin),
+      h(r.regularMin), h(r.dailyOtMin), h(r.weeklyOtMin),
+      r.gross === null ? '' : r.gross, r.flags.join(', ')]);
+  });
+  sh.getRange(1, 1, out.length, head.length).setValues(out);
+  sh.getRange(1, 1, 1, head.length).setFontWeight('bold');
+  sh.setFrozenRows(1);
+  result.rows.forEach(function (r, i) {
+    if (r.actualMin === null) sh.getRange(i + 2, 1, 1, head.length).setBackground('#FBE9E7');
+  });
+
+  var ex = ss.getSheetByName(SHEETS.exceptions) || ss.insertSheet(SHEETS.exceptions);
+  ex.clear();
+  var eout = [['Blocking', 'Employee', 'Date / workweek', 'Problem']];
+  result.exceptions.forEach(function (e) {
+    eout.push([e.blocking ? 'BLOCKING' : 'review', e.employee, e.date, e.flag]);
+  });
+  ex.getRange(1, 1, eout.length, 4).setValues(eout);
+  ex.getRange(1, 1, 1, 4).setFontWeight('bold');
+  ex.setFrozenRows(1);
+
+  var sm = ss.getSheetByName(SHEETS.summary) || ss.insertSheet(SHEETS.summary);
+  sm.clear();
+  var t = result.summary.totals;
+  var rowsOut = [
+    ['Status', result.summary.status],
+    ['Blocking exceptions', result.summary.blockingCount],
+    ['Unresolved shifts (excluded from every total below)', result.summary.unresolvedShifts],
+    ['Scheduled hours', h(t.scheduledMin)],
+    ['Actual hours (resolved shifts only)', h(t.actualMin)],
+    ['Variance hours (shifts with both sides only)', h(t.varianceMin)],
+    ['Regular hours', h(t.regularMin)],
+    ['Daily overtime hours', h(t.dailyOtMin)],
+    ['Weekly overtime hours', h(t.weeklyOtMin)],
+    ['Gross (resolved shifts only)', t.gross],
+    ['Partial workweeks (overtime not final)', result.partialWeeks.length],
+    ['Generated', new Date()]
+  ];
+  sm.getRange(1, 1, rowsOut.length, 2).setValues(rowsOut);
+  sm.getRange(1, 1, rowsOut.length, 1).setFontWeight('bold');
+  sm.getRange(1, 2).setBackground(result.summary.status === 'READY' ? '#E6F4EA' : '#FBE9E7');
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Payroll Check')
+    .addItem('Reconcile hours', 'runReconcile')
+    .addToUi();
+}
+
+/* test hook — Apps Script has no `module`, so this is inert there */
+if (typeof module !== 'undefined') {
+  module.exports = {
+    buildReconciliation: buildReconciliation, parseHM: parseHM, parseDate: parseDate,
+    spanMinutes: spanMinutes, workweekStartDay: workweekStartDay, money: money,
+    dayNumber: dayNumber, dayToISO: dayToISO
+  };
+}
+</script>
+<script type="text/plain" id="s_schedule">Employee,Date,Start,End,Unpaid break (min)
+Alan Petrosyan,2026-09-29,07:00,15:30,30
+Alan Petrosyan,2026-09-30,07:00,15:30,30
+Alan Petrosyan,2026-10-01,07:00,15:30,30
+Alan Petrosyan,2026-10-02,07:00,15:30,30
+Alan Petrosyan,2026-10-03,07:00,15:30,30
+Alan Petrosyan,2026-10-06,07:00,15:30,30
+Alan Petrosyan,2026-10-07,07:00,15:30,30
+Alan Petrosyan,2026-10-08,07:00,15:30,30
+Alan Petrosyan,2026-10-09,07:00,15:30,30
+Alan Petrosyan,2026-10-10,07:00,15:30,30
+Curtis Mabrey,2026-09-27,08:00,16:30,30
+Curtis Mabrey,2026-10-03,08:00,16:30,30
+Curtis Mabrey,2026-10-04,08:00,16:30,30
+Curtis Mabrey,2026-10-08,08:00,16:30,30
+Curtis Mabrey,2026-10-09,08:00,16:30,30
+Curtis Mabrey,2026-10-10,08:00,16:30,30
+Dana Whitfield,2026-09-28,07:00,15:30,30
+Dana Whitfield,2026-09-29,07:00,15:30,30
+Dana Whitfield,2026-09-30,07:00,15:30,30
+Dana Whitfield,2026-10-01,07:00,15:30,30
+Dana Whitfield,2026-10-02,07:00,15:30,30
+Dana Whitfield,2026-10-05,07:00,15:30,30
+Dana Whitfield,2026-10-06,07:00,15:30,30
+Dana Whitfield,2026-10-07,07:00,15:30,30
+Dana Whitfield,2026-10-08,07:00,15:30,30
+Dana Whitfield,2026-10-09,07:00,15:30,30
+Iris Delacroix,2026-10-02,08:00,16:30,30
+Iris Delacroix,2026-10-03,08:00,16:30,30
+Iris Delacroix,2026-10-09,08:00,16:30,30
+Iris Delacroix,2026-10-10,08:00,16:30,30
+Marcus Oyelaran,2026-09-28,21:00,05:30,30
+Marcus Oyelaran,2026-09-29,21:00,05:30,30
+Marcus Oyelaran,2026-09-30,21:00,05:30,30
+Marcus Oyelaran,2026-10-01,21:00,05:30,30
+Marcus Oyelaran,2026-10-05,21:00,05:30,30
+Marcus Oyelaran,2026-10-06,21:00,05:30,30
+Marcus Oyelaran,2026-10-07,21:00,05:30,30
+Marcus Oyelaran,2026-10-08,21:00,05:30,30
+Nadia Fournier,2026-09-29,15:00,23:30,30
+Nadia Fournier,2026-09-30,15:00,23:30,30
+Nadia Fournier,2026-10-01,15:00,23:30,30
+Nadia Fournier,2026-10-06,15:00,23:30,30
+Nadia Fournier,2026-10-07,15:00,23:30,30
+Nadia Fournier,2026-10-08,15:00,23:30,30
+Priya Raghunathan,2026-09-28,07:00,15:30,30
+Priya Raghunathan,2026-09-29,07:00,15:30,30
+Priya Raghunathan,2026-09-30,07:00,15:30,30
+Priya Raghunathan,2026-10-01,07:00,15:30,30
+Priya Raghunathan,2026-10-02,07:00,15:30,30
+Priya Raghunathan,2026-10-05,07:00,15:30,30
+Priya Raghunathan,2026-10-06,07:00,15:30,30
+Priya Raghunathan,2026-10-07,07:00,15:30,30
+Priya Raghunathan,2026-10-08,07:00,15:30,30
+Priya Raghunathan,2026-10-09,07:00,15:30,30
+Ruth Kimani,2026-09-27,21:00,05:30,30
+Ruth Kimani,2026-09-30,21:00,05:30,30
+Ruth Kimani,2026-10-01,21:00,05:30,30
+Ruth Kimani,2026-10-02,21:00,05:30,30
+Ruth Kimani,2026-10-03,21:00,05:30,30
+Ruth Kimani,2026-10-04,21:00,05:30,30
+Ruth Kimani,2026-10-07,21:00,05:30,30
+Ruth Kimani,2026-10-08,21:00,05:30,30
+Ruth Kimani,2026-10-09,21:00,05:30,30
+Ruth Kimani,2026-10-10,21:00,05:30,30
+Tomas Beltre,2026-09-28,15:00,23:30,30
+Tomas Beltre,2026-09-29,15:00,23:30,30
+Tomas Beltre,2026-09-30,15:00,23:30,30
+Tomas Beltre,2026-10-01,15:00,23:30,30
+Tomas Beltre,2026-10-02,15:00,23:30,30
+Tomas Beltre,2026-10-06,15:00,23:30,30
+Tomas Beltre,2026-10-07,15:00,23:30,30
+Tomas Beltre,2026-10-08,15:00,23:30,30
+Tomas Beltre,2026-10-09,15:00,23:30,30
+</script>
+<script type="text/plain" id="s_clock">Employee,Date,In,Out,Break (min)
+Alan Petrosyan,2026-09-29,06:44,15:33,30
+Alan Petrosyan,2026-09-30,06:57,15:32,30
+Alan Petrosyan,2026-10-01,06:57,15:32,30
+Alan Petrosyan,2026-10-02,06:57,15:32,30
+Alan Petrosyan,2026-10-03,06:57,15:32,30
+Alan Petrosyan,2026-10-06,06:57,15:32,30
+Alan Petrosyan,2026-10-07,06:57,15:32,30
+Alan Petrosyan,2026-10-08,06:57,15:32,30
+Alan Petrosyan,2026-10-09,06:57,15:32,30
+Alan Petrosyan,2026-10-10,06:57,15:32,30
+Curtis Mabrey,2026-09-27,07:58,16:35,30
+Curtis Mabrey,2026-10-03,07:58,16:35,30
+Curtis Mabrey,2026-10-04,07:58,16:35,30
+Curtis Mabrey,2026-10-08,07:58,17:12,30
+Curtis Mabrey,2026-10-09,07:58,16:35,30
+Curtis Mabrey,2026-10-10,07:58,16:35,30
+Dana Whitfield,2026-09-28,06:56,15:33,30
+Dana Whitfield,2026-09-29,06:56,15:33,30
+Dana Whitfield,2026-09-30,06:56,15:33,30
+Dana Whitfield,2026-10-01,06:56,15:33,30
+Dana Whitfield,2026-10-02,06:56,15:33,30
+Dana Whitfield,2026-10-05,06:56,15:33,30
+Dana Whitfield,2026-10-06,06:56,15:33,30
+Dana Whitfield,2026-10-07,06:56,15:33,30
+Dana Whitfield,2026-10-08,06:56,15:33,30
+Dana Whitfield,2026-10-09,06:56,15:33,30
+Iris Delacroix,2026-10-02,07:57,16:34,30
+Iris Delacroix,2026-10-03,07:57,16:34,30
+Iris Delacroix,2026-10-04,08:01,16:28,30
+Iris Delacroix,2026-10-09,07:57,16:34,30
+Iris Delacroix,2026-10-10,07:57,16:34,30
+Marcus Oyelaran,2026-09-28,20:58,05:34,30
+Marcus Oyelaran,2026-09-29,20:58,05:34,30
+Marcus Oyelaran,2026-09-30,20:58,05:34,30
+Marcus Oyelaran,2026-10-01,20:58,,0
+Marcus Oyelaran,2026-10-05,20:58,05:34,30
+Marcus Oyelaran,2026-10-06,20:58,05:34,30
+Marcus Oyelaran,2026-10-07,20:58,05:34,30
+Marcus Oyelaran,2026-10-08,20:58,05:34,30
+Nadia Fournier,2026-09-29,14:59,23:32,30
+Nadia Fournier,2026-09-30,14:59,23:32,30
+Nadia Fournier,2026-10-01,14:59,23:32,30
+Nadia Fournier,2026-10-06,14:59,23:32,30
+Nadia Fournier,2026-10-07,14:59,23:32,30
+Nadia Fournier,2026-10-08,14:59,23:32,30
+Priya Raghunathan,2026-09-28,06:55,17:05,30
+Priya Raghunathan,2026-09-29,06:55,17:05,30
+Priya Raghunathan,2026-09-30,06:55,17:05,30
+Priya Raghunathan,2026-10-01,06:55,17:05,30
+Priya Raghunathan,2026-10-02,06:55,17:05,30
+Priya Raghunathan,2026-10-05,06:55,17:05,30
+Priya Raghunathan,2026-10-06,06:55,17:05,30
+Priya Raghunathan,2026-10-07,06:55,17:05,30
+Priya Raghunathan,2026-10-08,06:55,17:05,30
+Priya Raghunathan,2026-10-09,06:55,17:05,30
+Ruth Kimani,2026-09-27,21:02,05:34,30
+Ruth Kimani,2026-09-30,21:02,05:34,0
+Ruth Kimani,2026-10-01,21:02,05:34,30
+Ruth Kimani,2026-10-02,21:02,05:34,30
+Ruth Kimani,2026-10-03,21:02,05:34,30
+Ruth Kimani,2026-10-04,21:02,05:34,30
+Ruth Kimani,2026-10-07,21:02,05:34,30
+Ruth Kimani,2026-10-08,21:02,05:34,30
+Ruth Kimani,2026-10-09,21:02,05:34,30
+Ruth Kimani,2026-10-10,21:02,05:34,30
+Tomas Beltre,2026-09-28,15:00,23:36,30
+Tomas Beltre,2026-09-29,15:00,23:36,30
+Tomas Beltre,2026-09-30,15:00,23:36,30
+Tomas Beltre,2026-10-01,15:00,23:36,30
+Tomas Beltre,2026-10-02,15:00,23:36,30
+Tomas Beltre,2026-10-07,15:00,23:36,30
+Tomas Beltre,2026-10-08,15:00,23:36,30
+Tomas Beltre,2026-10-09,15:00,23:36,30
+</script>
+<script type="text/plain" id="s_rates">Employee,Hourly rate
+Dana Whitfield,22.5
+Marcus Oyelaran,24.0
+Priya Raghunathan,26.75
+Tomas Beltre,21.0
+Ruth Kimani,24.0
+Alan Petrosyan,23.25
+Nadia Fournier,22.0
+Curtis Mabrey,25.5
+Iris Delacroix,23.75
+</script>
+<script type="text/plain" id="s_settings">key,value
+workweek_start,Monday
+daily_ot_threshold,0
+weekly_ot_threshold,40
+grace_minutes,7
+meal_required_after_hours,6
+meal_minimum_minutes,30
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const GS=$("gs").textContent;
+$("codeview").textContent=GS;
+/* load the EXACT Apps Script file; SpreadsheetApp is only referenced inside functions this page never calls */
+const ENGINE=(new Function(GS+"\n;return {buildReconciliation:buildReconciliation,readInput_:readInput_,h:h,money:money,SHEETS:SHEETS};"))();
+window.__engine=ENGINE;
+
+/* CSV text -> 2D array of strings (what a pasted tab holds) */
+function parseCSV(text){
+  const rows=[];let row=[],f="",q=false;
+  text=String(text).replace(/^﻿/,"");
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){row.push(f);f="";}
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++; row.push(f);rows.push(row);row=[];f=""; }
+    else f+=c;
+  }
+  if(f!==""||row.length){row.push(f);rows.push(row);}
+  return rows.filter(r=>!(r.length===1&&r[0]===""));
+}
+/* a stand-in for the spreadsheet so the .gs reads tabs with its own readInput_() */
+function fakeSS(tabs){return {getSheetByName:function(name){const v=tabs[name];if(!v)return null;return {getDataRange:function(){return {getValues:function(){return v.map(r=>r.slice());}}}};}};}
+
+const KEYS={workweek_start:"d_week",daily_ot_threshold:"d_daily",weekly_ot_threshold:"d_weekly",grace_minutes:"d_grace",meal_required_after_hours:"d_mealafter",meal_minimum_minutes:"d_mealmin"};
+const text={schedule:null,clock:null,rates:null};
+let last=null,lastInput=null;
+
+function settingsRows(){const out=[["key","value"]];for(const k in KEYS)out.push([k,String($(KEYS[k]).value).trim()]);return out;}
+function applySettingsCSV(t){
+  const rows=parseCSV(t).slice(1);let n=0;
+  rows.forEach(r=>{const k=String(r[0]||"").trim();if(KEYS[k]!==undefined&&r[1]!==undefined){const el=$(KEYS[k]);const v=String(r[1]).trim();
+    if(el.tagName==="SELECT"){const opt=[...el.options].find(o=>o.value===v);if(opt){el.value=v;n++;}}else{el.value=v;n++;}}});
+  return n;
+}
+function rowsIn(t){return Math.max(0,parseCSV(t).length-1);}
+function loaded(which,name,t){$("st_"+which).textContent="✓ "+name+" · "+rowsIn(t)+" rows";$("drop_"+which).classList.add("loaded");}
+function getText(which){const ta=$("t_"+which);return (ta&&ta.value.trim())?ta.value:text[which];}
+
+function run(){
+  $("msg").textContent="";
+  const S=getText("schedule"),C=getText("clock"),R=getText("rates");
+  const missing=[!S&&"Schedule",!C&&"Clock",!R&&"Rates"].filter(Boolean);
+  if(missing.length){$("msg").textContent="Add "+missing.join(", ")+" first — or press “Try the sample business”.";return false;}
+  const tabs={};tabs[ENGINE.SHEETS.schedule]=parseCSV(S);tabs[ENGINE.SHEETS.clock]=parseCSV(C);tabs[ENGINE.SHEETS.rates]=parseCSV(R);tabs[ENGINE.SHEETS.settings]=settingsRows();
+  let input,res;
+  try{input=ENGINE.readInput_(fakeSS(tabs));res=ENGINE.buildReconciliation(input);}
+  catch(e){$("msg").textContent="Couldn't read that: "+e.message;return false;}
+  last=window.__result=res;lastInput=window.__input=input;
+  render(res,input);return true;
+}
+const H=ENGINE.h;
+const fmtH=m=>{const v=H(m);return v===""?"—":Number(v).toFixed(2);};
+const fmtMoney=n=>(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const BLOCK=new Set(["MISSING_OUT","MISSING_IN","NO_PUNCH","ZERO_OR_NEGATIVE","BAD_SCHEDULE_TIME","BAD_DATE","LONG_SHIFT"]);
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function dow(day){return day===null?"":DOW[(((day+4)%7)+7)%7];}
+
+function render(r,input){
+  $("empty").classList.add("hidden");$("out").classList.remove("hidden");
+  ["csv","csv2","print"].forEach(id=>$(id).disabled=false);
+  const s=r.summary,t=s.totals;
+  const blocked=s.status!=="READY";
+  $("banner").className="banner fade "+(blocked?"bad":"good");
+  $("b_stamp").textContent=s.status;
+  $("b_text").textContent=s.status+" — "+s.blockingCount+" blocking exception(s) · "+s.unresolvedShifts+" unresolved shift(s) excluded from every total · Gross (resolved shifts only): "+fmtMoney(t.gross)+(blocked?". Resolve them with the people involved, type the real times in, and run it again.":".");
+  $("v_status").textContent=s.status;$("tl_status").className="tile "+(blocked?"hot":"ok");
+  $("v_block").textContent=s.blockingCount;$("tl_block").className="tile "+(s.blockingCount?"hot":"ok");
+  $("v_unres").textContent=s.unresolvedShifts;$("tl_unres").className="tile "+(s.unresolvedShifts?"hot":"ok");
+  $("v_sched").textContent=fmtH(t.scheduledMin);$("v_act").textContent=fmtH(t.actualMin);
+  $("v_wot").textContent=fmtH(t.weeklyOtMin);$("d_dot").textContent="daily OT "+fmtH(t.dailyOtMin)+" h · regular "+fmtH(t.regularMin)+" h";
+  $("v_gross").textContent=fmtMoney(t.gross);$("v_part").textContent=r.partialWeeks.length;
+
+  /* hero card + dial */
+  const total=r.rows.length,res=total-s.unresolvedShifts;
+  $("hc_st").className="hc-st "+(blocked?"hc-blocked":"hc-ready");$("hc_st").textContent=s.status;
+  $("hc_lines").innerHTML=esc(fmtH(t.actualMin))+" h actual<br>"+esc(fmtH(t.weeklyOtMin))+" h weekly OT<br>"+esc(fmtMoney(t.gross))+" gross<br>"+esc(s.blockingCount)+" blocking · "+esc(s.unresolvedShifts)+" unresolved";
+  const C2=2*Math.PI*86,frac=total?res/total:0;
+  $("arc").setAttribute("stroke-dasharray",(C2*frac).toFixed(1)+" "+C2.toFixed(1));
+  $("dialnum").textContent=res+" / "+total;
+
+  /* time cards: punches as recorded (input), hours/flags from the engine */
+  const clockBy={};input.clock.forEach(c=>{clockBy[c.employee+"|"+c.date]=c;});
+  const byEmp={};r.rows.forEach(x=>{(byEmp[x.employee]=byEmp[x.employee]||[]).push(x);});
+  const emps=Object.keys(byEmp);
+  $("n_cards").textContent=emps.length+" "+(emps.length===1?"card":"cards");
+  $("cards").innerHTML=emps.map(emp=>{
+    const rows=byEmp[emp];let act=0,wot=0,dot=0,gross=0,anyBlock=false;
+    const trs=rows.map(x=>{
+      const c=clockBy[x.employee+"|"+x.date];
+      if(x.actualMin!==null)act+=x.actualMin; if(x.weeklyOtMin)wot+=x.weeklyOtMin; if(x.dailyOtMin)dot+=x.dailyOtMin; if(x.gross!==null)gross+=x.gross;
+      const b=x.flags.filter(f=>BLOCK.has(f)),v=x.flags.filter(f=>!BLOCK.has(f));
+      if(b.length)anyBlock=true;
+      const inT=c&&c.in?'<span class="pin">'+esc(c.in)+'</span>':'<span class="miss">— —</span>';
+      const outT=c&&c.out?'<span class="pin">'+esc(c.out)+'</span>':'<span class="miss">— —</span>';
+      const fl=b.map(f=>'<span class="flag b">'+esc(f)+'</span>').concat(v.map(f=>'<span class="flag v">'+esc(f)+'</span>')).join(" ");
+      return '<tr><td>'+esc(dow(x.day))+' '+esc(String(x.date).slice(5))+'</td><td>'+inT+'</td><td>'+outT+'</td><td class="r">'+(x.actualMin===null?'<span class="miss">?</span>':esc(fmtH(x.actualMin)))+'</td></tr>'+(fl?'<tr><td colspan="4" style="white-space:normal;padding-top:0">'+fl+'</td></tr>':'');
+    }).join("");
+    const rate=input.rates[emp];
+    return '<article class="ecard"><div class="eh"><b title="'+esc(emp)+'">'+esc(emp)+'</b><span>'+(rate===undefined||isNaN(rate)?'no rate':'$'+Number(rate).toFixed(2)+'/h')+'</span></div>'+
+      '<table><thead><tr><th>Day</th><th>In</th><th>Out</th><th class="r">Hrs</th></tr></thead><tbody>'+trs+'</tbody></table>'+
+      (anyBlock?'<div class="holdrow"><span class="stamp2">HOLD · blocking punch</span></div>':'')+'<div class="tot"><span>TOTAL · resolved</span><b>'+esc(fmtH(act))+' h</b></div>'+
+      '<div class="ot">weekly OT '+esc(fmtH(wot))+' h · daily OT '+esc(fmtH(dot))+' h · gross '+esc(fmtMoney(ENGINE.money(gross)))+'</div>'+
+      '</article>';
+  }).join("");
+
+  /* exceptions — same four columns as the Sheet's Exceptions tab */
+  $("n_ex").textContent=r.exceptions.length+" "+(r.exceptions.length===1?"row":"rows");
+  $("t_ex").innerHTML=r.exceptions.length?'<table class="data"><thead><tr><th>Blocking</th><th>Employee</th><th>Date / workweek</th><th>Problem</th></tr></thead><tbody>'+
+    r.exceptions.map(e=>'<tr><td><span class="chip '+(e.blocking?'b':'v')+'">'+(e.blocking?'BLOCKING':'review')+'</span></td><td>'+esc(e.employee)+'</td><td>'+esc(e.date)+'</td><td>'+esc(e.flag)+'</td></tr>').join("")+'</tbody></table>':'<p class="none">No exceptions.</p>';
+
+  /* reconciliation — the Sheet's eleven columns, h() rounding from the .gs */
+  $("n_rec").textContent=r.rows.length+" shifts";
+  $("t_rec").innerHTML='<table class="data"><thead><tr><th>Employee</th><th>Date</th><th>Workweek</th><th class="r">Scheduled h</th><th class="r">Actual h</th><th class="r">Variance h</th><th class="r">Regular h</th><th class="r">Daily OT h</th><th class="r">Weekly OT h</th><th class="r">Gross</th><th>Flags</th></tr></thead><tbody>'+
+    r.rows.map(x=>'<tr class="'+(x.actualMin===null?'unres':'')+'"><td>'+esc(x.employee)+'</td><td>'+esc(x.date)+'</td><td>'+esc(x.week||'')+'</td><td class="r">'+esc(H(x.scheduledMin))+'</td><td class="r">'+esc(H(x.actualMin))+'</td><td class="r">'+esc(H(x.varianceMin))+'</td><td class="r">'+esc(H(x.regularMin))+'</td><td class="r">'+esc(H(x.dailyOtMin))+'</td><td class="r">'+esc(H(x.weeklyOtMin))+'</td><td class="r">'+(x.gross===null?'':esc(x.gross.toFixed(2)))+'</td><td>'+esc(x.flags.join(", "))+'</td></tr>').join("")+'</tbody></table>';
+
+  /* self-audit: re-add the engine's own output a second way */
+  const sum=k=>r.rows.reduce((a,x)=>a+((x[k]===null||x[k]===undefined)?0:x[k]),0);
+  const checks=[
+    ["regular + daily OT + weekly OT = actual hours",Math.abs((t.regularMin+t.dailyOtMin+t.weeklyOtMin)-t.actualMin)<1e-6],
+    ["unresolved shifts = rows with no actual time",s.unresolvedShifts===r.rows.filter(x=>x.actualMin===null).length],
+    ["blocking count = blocking rows listed",s.blockingCount===r.exceptions.filter(e=>e.blocking).length],
+    ["shift gross re-adds to the total",Math.abs(ENGINE.money(sum("gross"))-t.gross)<0.005],
+    ["no unresolved shift carries hours or dollars",r.rows.every(x=>x.actualMin!==null||(x.gross===null&&x.regularMin===null))]
+  ];
+  window.__audit=checks;
+  $("audit").innerHTML=checks.map(c=>'<span class="'+(c[1]?'ok':'bad')+'">'+(c[1]?'✓ ':'✗ ')+esc(c[0])+'</span>').join("");
+}
+function jump(){if(window.innerWidth<900){const o=$("banner");if(o&&o.scrollIntoView)o.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}}
+
+/* ticks on the dial */
+(function(){let g="";for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?80:76,r2=82;g+='<line x1="'+(100+r1*Math.sin(a)).toFixed(2)+'" y1="'+(100-r1*Math.cos(a)).toFixed(2)+'" x2="'+(100+r2*Math.sin(a)).toFixed(2)+'" y2="'+(100-r2*Math.cos(a)).toFixed(2)+'" stroke="#231d16" stroke-width="'+(i%5?1:2.2)+'"/>';}$("ticks").innerHTML=g;})();
+
+function wire(which){
+  const inp=$("f_"+which),drop=$("drop_"+which);
+  const read=f=>f.text().then(t=>{
+    if(which==="settings"){const n=applySettingsCSV(t);$("st_settings").textContent="✓ "+f.name+" · "+n+" settings";drop.classList.add("loaded");}
+    else{text[which]=t;const ta=$("t_"+which);if(ta)ta.value="";loaded(which,f.name,t);}
+    if(text.schedule&&text.clock&&text.rates){if(run())jump();}
+  });
+  inp.addEventListener("change",e=>{const f=e.target.files[0];if(f)read(f);});
+  ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+  drop.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)read(f);});
+}
+["schedule","clock","rates","settings"].forEach(wire);
+$("sample").addEventListener("click",()=>{
+  ["schedule","clock","rates"].forEach(w=>{text[w]=$("s_"+w).textContent;$("t_"+w).value="";loaded(w,"tab_"+w[0].toUpperCase()+w.slice(1)+".csv",text[w]);});
+  const n=applySettingsCSV($("s_settings").textContent);$("st_settings").textContent="✓ tab_Settings.csv · "+n+" settings";$("drop_settings").classList.add("loaded");
+  if(run())jump();
+});
+$("run").addEventListener("click",()=>{if(run())jump();});
+Object.values(KEYS).forEach(id=>$(id).addEventListener("change",()=>{if(last)run();}));
+function dlCSV(rows,name){const blob=new Blob([rows.map(r=>r.map(c=>'"'+String(c===null||c===undefined?"":c).replace(/"/g,'""')+'"').join(",")).join("\n")+"\n"],{type:"text/csv"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}
+$("csv").addEventListener("click",()=>{if(!last)return;dlCSV([["Blocking","Employee","Date / workweek","Problem"]].concat(last.exceptions.map(e=>[e.blocking?"BLOCKING":"review",e.employee,e.date,e.flag])),"payroll-exceptions.csv");});
+$("csv2").addEventListener("click",()=>{if(!last)return;dlCSV([["Employee","Date","Workweek","Scheduled h","Actual h","Variance h","Regular h","Daily OT h","Weekly OT h","Gross","Flags"]].concat(last.rows.map(x=>[x.employee,x.date,x.week||"",H(x.scheduledMin),H(x.actualMin),H(x.varianceMin),H(x.regularMin),H(x.dailyOtMin),H(x.weeklyOtMin),x.gross===null?"":x.gross,x.flags.join(", ")])),"payroll-reconciliation.csv");});
+$("print").addEventListener("click",()=>window.print());
+$("copy").addEventListener("click",()=>{const done=()=>{$("copied").textContent="copied — paste it into Extensions → Apps Script";};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(GS).then(done,()=>{$("copied").textContent="select the code below and copy it";});else $("copied").textContent="select the code below and copy it";});
+$("theme").addEventListener("click",()=>{const d=document.documentElement;d.dataset.theme=(d.dataset.theme==="dark"||(!d.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches))?"light":"dark";});
+})();
+</script>
+</body></html>
